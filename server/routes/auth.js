@@ -41,6 +41,14 @@ router.post(
         });
       }
 
+      if (!process.env.JWT_SECRET) {
+        console.error('JWT_SECRET environment variable is not set.');
+        return res.status(500).json({
+          success: false,
+          message: 'Server authentication is not configured.',
+        });
+      }
+
       // Generate JWT token
       const token = jwt.sign(
         { id: admin._id, hospitalId: admin.hospitalId },

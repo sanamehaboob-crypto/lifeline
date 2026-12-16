@@ -12,6 +12,14 @@ const auth = async (req, res, next) => {
       });
     }
 
+    if (!process.env.JWT_SECRET) {
+      console.error('JWT_SECRET environment variable is not set.');
+      return res.status(500).json({
+        success: false,
+        message: 'Server authentication is not configured.',
+      });
+    }
+
     const token = authHeader.replace('Bearer ', '');
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 

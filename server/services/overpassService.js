@@ -142,6 +142,7 @@ async function fetchNearbyHospitals(lat, lng, radiusMeters = 10000) {
           'User-Agent': 'LifeLine-Healthcare-App/1.0',
         },
         body: `data=${encodeURIComponent(query)}`,
+        signal: AbortSignal.timeout(15000),
       });
 
       if (!response.ok) {
